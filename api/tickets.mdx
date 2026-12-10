@@ -102,7 +102,8 @@ Las entradas que ese email **todavía puede usar** en el evento, agrupadas por t
     "name": "Camila Ríos",
     "email": "camila@example.com",
     "phone": null,
-    "identity_document": "38123456"
+    "identity_document": "38123456",
+    "gender": "female"
   },
   "issued_at": "2026-08-01T18:05:02.000Z",
   "checked_in_at": "2026-08-15T23:47:10.000Z",
@@ -122,6 +123,10 @@ Las entradas que ese email **todavía puede usar** en el evento, agrupadas por t
   - `refunded` — se reembolsó la orden.
 
   El orden de precedencia es el mismo que aplica la puerta: anulada y reembolsada pesan más que un escaneo, y una transferencia pesa más que las dos.
+</ResponseField>
+
+<ResponseField name="attendee.gender" type="string | null">
+  `male`, `female` o `null` si no hay dato. Es el género que el asistente eligió en la compra o el que cargó tu equipo. Si el evento no tiene activado **Pedir género siempre**, puede estar deducido del nombre.
 </ResponseField>
 
 <ResponseField name="checked_in_by" type="string | null">

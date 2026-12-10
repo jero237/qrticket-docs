@@ -1389,13 +1389,14 @@
       "OrderAttendee": {
         "title": "Asistente de una orden",
         "type": "object",
-        "required": ["id", "name", "email", "phone", "identity_document", "created_at", "tickets"],
+        "required": ["id", "name", "email", "phone", "identity_document", "gender", "created_at", "tickets"],
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
           "email": { "type": ["string", "null"] },
           "phone": { "type": ["string", "null"] },
           "identity_document": { "type": ["string", "null"] },
+          "gender": { "type": ["string", "null"], "enum": ["male", "female", null], "description": "Género del asistente: el que eligió en la compra o el que cargó tu equipo. Si el evento no tiene activado «Pedir género siempre», puede estar deducido del nombre. `null` cuando no hay dato." },
           "created_at": { "type": "string", "format": "date-time" },
           "tickets": {
             "type": "array",
@@ -1431,13 +1432,14 @@
           "attendee": {
             "type": "object",
             "description": "Datos del asistente. Datos personales — tratalos con cuidado.",
-            "required": ["id", "name", "email", "phone", "identity_document"],
+            "required": ["id", "name", "email", "phone", "identity_document", "gender"],
             "properties": {
               "id": { "type": "string" },
               "name": { "type": "string" },
               "email": { "type": ["string", "null"] },
               "phone": { "type": ["string", "null"] },
-              "identity_document": { "type": ["string", "null"] }
+              "identity_document": { "type": ["string", "null"] },
+              "gender": { "type": ["string", "null"], "enum": ["male", "female", null], "description": "Género del asistente: el que eligió en la compra o el que cargó tu equipo. Si el evento no tiene activado «Pedir género siempre», puede estar deducido del nombre. `null` cuando no hay dato." }
             }
           },
           "issued_at": { "type": "string", "format": "date-time", "description": "Cuándo se generó la credencial. Todo lo emitido antes del 11 de agosto de 2026 comparte esta fecha (el día en que se agregó el campo); para fechar una venta anterior, usá el `created_at` de la orden." },
@@ -1458,7 +1460,8 @@
             "name": "Camila Ríos",
             "email": "camila@example.com",
             "phone": null,
-            "identity_document": "38123456"
+            "identity_document": "38123456",
+            "gender": "female"
           },
           "issued_at": "2026-08-01T18:05:02.000Z",
           "checked_in_at": "2026-08-15T23:47:10.000Z",
